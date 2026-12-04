@@ -737,8 +737,25 @@ require("lazy").setup({
 			},
 			ui = { enable = false }
 		},
+	},
+	{
+	  "delphinus/md-render.nvim",
+	  version = "*",
+	  dependencies = {
+		{ "nvim-tree/nvim-web-devicons", version = "*" }, -- optional: file type icons in code blocks
+		{ "delphinus/budoux.lua", version = "*" }, -- optional: CJK phrase-level line breaking
+	  },
+	  keys = {
+		{ "<leader>mp", "<Plug>(md-render-preview)",     desc = "Markdown preview (toggle)" },
+		{ "<leader>mt", "<Plug>(md-render-preview-tab)", desc = "Markdown preview in tab (toggle)" },
+		{ "<leader>md", "<Plug>(md-render-demo)",        desc = "Markdown render demo" },
+	  },
 	}
 })
+
+-- :Gritz <text> creates a gritz task, including the visual selection if any.
+-- 21 is the "Developer" agent in the gritz org (https://gritz.dev).
+require("gritz").setup({ agent = 21 })
 
 local function idtool_data(stage)
 	local id = vim.fn.expand("<cword>")
